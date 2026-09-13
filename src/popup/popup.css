@@ -1,0 +1,49 @@
+body {
+  width: 260px;
+  padding: 12px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.row label {
+  margin: 0;
+}
+
+.hint {
+  color: #666;
+  font-size: 11px;
+  margin: 2px 0 0 22px;
+}
+
+.hint code {
+  font-size: 10px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 12px 0 4px;
+}
+
+.stats {
+  color: #666;
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.stats b {
+  color: #222;
+}

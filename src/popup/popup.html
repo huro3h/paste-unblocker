@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Paste Unblocker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Paste Unblocker</h1>
+
+    <div class="row">
+      <input type="checkbox" id="enabled" />
+      <label for="enabled">この拡張機能を有効にする</label>
+    </div>
+
+    <div class="row">
+      <input type="checkbox" id="siteEnabled" />
+      <label for="siteEnabled">このサイトで有効にする</label>
+    </div>
+    <div class="hint" id="origin"></div>
+
+    <hr />
+
+    <div class="row">
+      <input type="checkbox" id="unlockSelection" />
+      <label for="unlockSelection">テキスト選択の禁止も解除する</label>
+    </div>
+    <div class="hint">CSS の <code>user-select: none</code> を上書きします。</div>
+
+    <div class="row">
+      <input type="checkbox" id="unlockContextMenu" />
+      <label for="unlockContextMenu">右クリック禁止も解除する</label>
+    </div>
+    <div class="hint">入力欄・画像・選択中のテキストの上でのみ解除します。</div>
+
+    <hr />
+
+    <div class="stats" id="stats">解除実績なし</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>コピペ禁止フォームのテストページ</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.7; }
+      section { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+      h2 { font-size: 15px; margin: 0 0 8px; }
+      input { width: 100%; padding: 6px; font-size: 14px; box-sizing: border-box; }
+      p.how { color: #666; font-size: 12px; margin: 4px 0 10px; }
+      .noselect { user-select: none; -webkit-user-select: none; background: #f6f6f6; padding: 8px; border-radius: 4px; }
+      #log { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; background: #1f2933; color: #e5e7eb; padding: 12px; border-radius: 8px; min-height: 3em; }
+    </style>
+  </head>
+  <body>
+    <h1>コピペ禁止フォームのテストページ</h1>
+    <p>各欄にコピー元の文字列を貼り付けてみて、入るかどうかで拡張機能の効きを確認する。</p>
+    <p><label>コピー元: <input id="source" value="Correct-Horse-Battery-Staple" /></label></p>
+
+    <section>
+      <h2>1. インライン属性 onpaste="return false"</h2>
+      <p class="how">HTMLに直接書かれた古典的なパターン。</p>
+      <input type="password" id="case1" onpaste="return false;" placeholder="ここに貼り付け" />
+    </section>
+
+    <section>
+      <h2>2. addEventListener + preventDefault</h2>
+      <p class="how">いちばん多い実装。paste / copy / cut / drop をまとめて潰す。</p>
+      <input type="password" id="case2" placeholder="ここに貼り付け" />
+    </section>
+
+    <section>
+      <h2>3. beforeinput の inputType 判定</h2>
+      <p class="how">貼り付け由来の入力かどうかを見て弾く、比較的新しい実装。</p>
+      <input type="password" id="case3" placeholder="ここに貼り付け" />
+    </section>
+
+    <section>
+      <h2>4. keydown で Ctrl+V を潰す</h2>
+      <p class="how">paste イベント自体を発生させないため、事後の修復では救えない。</p>
+      <input type="password" id="case4" placeholder="ここに貼り付け" />
+    </section>
+
+    <section>
+      <h2>5. stopImmediatePropagation で伝播ごと止める</h2>
+      <p class="how">キャプチャフェーズで握り潰す実装。</p>
+      <input type="password" id="case5" placeholder="ここに貼り付け" />
+    </section>
+
+    <section>
+      <h2>6. 右クリック禁止・テキスト選択禁止</h2>
+      <p class="how">oncontextmenu="return false" と CSS の user-select: none。</p>
+      <div class="noselect" oncontextmenu="return false;">
+        この段落は選択もできず右クリックもできない。Correct-Horse-Battery-Staple
+      </div>
+    </section>
+
+    <section>
+      <h2>7. サニタイズ目的の preventDefault(解除してはいけない例)</h2>
+      <p class="how">貼り付けを禁止しているのではなく、空白を除いて自分で挿入している。二重挿入されたら誤動作。</p>
+      <input type="text" id="case7" placeholder="空白付きの文字列を貼り付け" />
+    </section>
+
+    <h2>イベントログ</h2>
+    <div id="log">（操作するとここに出る）</div>
+
+    <script>
+      const log = (message) => {
+        const el = document.getElementById("log");
+        el.textContent = `${new Date().toLocaleTimeString()}  ${message}\n` + el.textContent;
+      };
+
+      // 2. 定番の addEventListener 版
+      for (const type of ["paste", "copy", "cut", "drop"]) {
+        document.getElementById("case2").addEventListener(type, (e) => {
+          e.preventDefault();
+          log(`case2: ${type} を preventDefault`);
+        });
+      }
+
+      // 3. beforeinput の inputType 判定
+      document.getElementById("case3").addEventListener("beforeinput", (e) => {
+        if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") {
+          e.preventDefault();
+          log(`case3: beforeinput(${e.inputType}) を preventDefault`);
+        }
+      });
+
+      // 4. keydown で Ctrl+V を潰す
+      document.getElementById("case4").addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
+          e.preventDefault();
+          log("case4: keydown で Ctrl+V を preventDefault");
+        }
+      });
+
+      // 5. キャプチャフェーズで伝播ごと止める
+      document.getElementById("case5").addEventListener("paste", (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        log("case5: paste を preventDefault + stopImmediatePropagation");
+      }, true);
+
+      // 7. サニタイズ(解除対象ではない)
+      document.getElementById("case7").addEventListener("paste", (e) => {
+        e.preventDefault();
+        const cleaned = e.clipboardData.getData("text/plain").replace(/\s+/g, "");
+        const el = e.target;
+        el.setRangeText(cleaned, el.selectionStart, el.selectionEnd, "end");
+        log(`case7: 空白を除去して "${cleaned}" を挿入`);
+      });
+
+      for (const id of ["case1", "case2", "case3", "case4", "case5", "case7"]) {
+        document.getElementById(id).addEventListener("input", (e) => {
+          log(`${id}: value = "${e.target.value}"`);
+        });
+      }
+    </script>
+  </body>
+</html>

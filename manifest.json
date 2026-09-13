@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Paste Unblocker",
+  "version": "1.0.0",
+  "description": "コピー・貼り付け・右クリック・テキスト選択を禁止しているページで、その妨害を無効化する",
+  "minimum_chrome_version": "111",
+  "action": {
+    "default_title": "Paste Unblocker",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/scripts/bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/scripts/unblock.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}

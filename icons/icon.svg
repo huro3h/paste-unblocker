@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="26" fill="#1f2933"/>
+  <!-- クリップボード本体 -->
+  <rect x="30" y="30" width="68" height="76" rx="8" fill="none" stroke="#f5f7fa" stroke-width="8"/>
+  <rect x="50" y="18" width="28" height="20" rx="6" fill="#f5f7fa"/>
+  <!-- 解除を示す斜線を消した状態(自由に貼れる)を表すチェック -->
+  <path d="M46 70 L60 84 L86 56" fill="none" stroke="#4ade80" stroke-width="10"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
