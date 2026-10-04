@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Paste Unblocker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "コピー・貼り付け・右クリック・テキスト選択を禁止しているページで、その妨害を無効化する",
   "minimum_chrome_version": "111",
   "action": {

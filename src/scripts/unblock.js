@@ -39,9 +39,16 @@
   // リッチテキストエディタ(CodeMirror, Quill, Google Docs など)は paste を
   // preventDefault してから自前で内容を組み立てるのが正常動作なので、一切介入しない。
   // ここを守らないと「妨害の解除」ではなく「二重挿入」になる。
+  // CodeMirror 5 / Ace などは contenteditable ではなく隠し textarea で入力を受けるため、
+  // エディタのルート要素でも判定する。
+  const RICH_EDITOR_SELECTOR = [
+    '[contenteditable=""]', '[contenteditable="true"]',
+    ".CodeMirror", ".cm-editor", ".monaco-editor", ".ace_editor",
+  ].join(",");
+
   function inRichEditor(node) {
     const el = node instanceof Element ? node : node?.parentElement;
-    return !!el?.closest?.('[contenteditable=""], [contenteditable="true"]');
+    return !!el?.closest?.(RICH_EDITOR_SELECTOR);
   }
 
   // ---------------------------------------------------------------------------
