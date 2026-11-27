@@ -5,7 +5,6 @@ const DEFAULTS = {
   unlockContextMenu: true,
 };
 
-// 内部イベント名/属性名を、ポップアップに出す日本語ラベルへ寄せる
 const LABELS = {
   paste: "貼り付け",
   copy: "コピー",
@@ -59,7 +58,6 @@ async function load() {
   }
 
   if (!origin || !/^https?:/.test(origin)) {
-    // chrome:// や拡張機能のページなどコンテンツスクリプトが動かない場所
     siteCheckbox.checked = false;
     siteCheckbox.disabled = true;
     document.getElementById("origin").textContent = "このページでは動作しません";
@@ -74,7 +72,6 @@ async function load() {
     const response = await chrome.tabs.sendMessage(tab.id, { type: "pu:getStats" });
     renderStats(response?.counts);
   } catch {
-    // 拡張機能の読み込み前から開かれているタブにはブリッジがいない
     document.getElementById("stats").textContent = "再読み込みすると有効になります";
   }
 }

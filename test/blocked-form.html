@@ -71,7 +71,6 @@
         el.textContent = `${new Date().toLocaleTimeString()}  ${message}\n` + el.textContent;
       };
 
-      // 2. 定番の addEventListener 版
       for (const type of ["paste", "copy", "cut", "drop"]) {
         document.getElementById("case2").addEventListener(type, (e) => {
           e.preventDefault();
@@ -79,7 +78,6 @@
         });
       }
 
-      // 3. beforeinput の inputType 判定
       document.getElementById("case3").addEventListener("beforeinput", (e) => {
         if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop") {
           e.preventDefault();
@@ -87,7 +85,6 @@
         }
       });
 
-      // 4. keydown で Ctrl+V を潰す
       document.getElementById("case4").addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
           e.preventDefault();
@@ -95,14 +92,12 @@
         }
       });
 
-      // 5. キャプチャフェーズで伝播ごと止める
       document.getElementById("case5").addEventListener("paste", (e) => {
         e.preventDefault();
         e.stopImmediatePropagation();
         log("case5: paste を preventDefault + stopImmediatePropagation");
       }, true);
 
-      // 7. サニタイズ(解除対象ではない)
       document.getElementById("case7").addEventListener("paste", (e) => {
         e.preventDefault();
         const cleaned = e.clipboardData.getData("text/plain").replace(/\s+/g, "");

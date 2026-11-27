@@ -1,6 +1,3 @@
-// ISOLATED world: chrome.storage にアクセスできる唯一のスクリプト。
-// 設定を CustomEvent で MAIN world の unblock.js へ渡し、
-// 解除件数を逆方向に受け取ってポップアップからの問い合わせに答える。
 const DEFAULTS = {
   enabled: true,
   disabledOrigins: [],
@@ -20,8 +17,6 @@ function resolve(stored) {
   };
 }
 
-// user-select: none による選択禁止はイベントではなくCSSなので、
-// 同じ手(スタイルシート)で上書きするしかない。
 function applySelectionStyle(on) {
   const existing = document.getElementById(STYLE_ID);
   if (!on) {
@@ -37,7 +32,6 @@ function applySelectionStyle(on) {
     "  user-select: text !important;" +
     "  -webkit-touch-callout: default !important;" +
     "}";
-  // document_start では head がまだ存在しないことがある
   (document.head || document.documentElement).appendChild(style);
 }
 

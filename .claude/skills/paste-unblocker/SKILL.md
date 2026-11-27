@@ -21,7 +21,7 @@ world 間ブリッジのイベント名は `pu:settings` / `pu:requestSettings` 
 
 ## 設計の中心: 「潰す」のではなく「やり直す」
 
-最初に検討して**却下した**のが「`Event.prototype.preventDefault` を全面的に no-op にする」案。
+**採らなかった**のが「`Event.prototype.preventDefault` を全面的に no-op にする」案。
 貼り付けをキャンセルしてから自前で整形して挿入する正常なページ（サニタイズ、CodeMirror などの
 リッチテキストエディタ）が二重挿入で壊れる。
 
@@ -47,8 +47,7 @@ world 間ブリッジのイベント名は `pu:settings` / `pu:requestSettings` 
 - `contextmenu` — キャンセルされたネイティブメニューを後から JS で開く方法はない
 - `keydown` で Ctrl+V を潰す実装 — `paste` イベントが**そもそも発生しない**のでレイヤー1が動かない
 - `beforeinput` の `inputType === "insertFromPaste"` 判定 — `paste` 自体はキャンセルされないため
-  `defaultPrevented` が false のままで、レイヤー1の条件に引っかからない（実装初期に見落として
-  E2E で落ちた箇所）
+  `defaultPrevented` が false のままで、レイヤー1の条件に引っかからない
 
 **レイヤー3が必要な理由**: `oncontextmenu="return false"` のようなインライン属性は
 `preventDefault` を経由せず内部的にキャンセルするので、レイヤー2のパッチでは捕まえられない。
